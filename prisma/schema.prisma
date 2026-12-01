@@ -16,21 +16,21 @@ model User {
   id   String @id @default(uuid())
   name String
 
-  bookings Booking[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Barbershop {
-  id      String @id @default(uuid())
-  name    String
-  address String
-  imgUrl  String
+  id       String @id @default(uuid())
+  name     String
+  address  String
+  imageUrl String
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  services Service[]
-  bookings Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  services  Service[]
+  bookings  Booking[]
 }
 
 model Service {
@@ -40,6 +40,7 @@ model Service {
   barbershopId String
   barbershop   Barbershop @relation(fields: [barbershopId], references: [id])
   description  String
+  imageUrl     String
   bookings     Booking[]
 }
 
@@ -52,6 +53,6 @@ model Booking {
   date         DateTime
   barbershopId String
   barbershop   Barbershop @relation(fields: [barbershopId], references: [id])
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt 
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 }

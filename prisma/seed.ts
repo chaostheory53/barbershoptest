@@ -1,9 +1,11 @@
-const { PrismaClient } = require("@prisma/client");
+import "dotenv/config";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../app/generated/prisma/client";
 
-const prisma = new PrismaClient();
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
+const prisma = new PrismaClient({ adapter });
 
 async function seedDatabase() {
-  try {
     const images = [
       "https://utfs.io/f/c97a2dc9-cf62-468b-a851-bfd2bdde775f-16p.png",
       "https://utfs.io/f/45331760-899c-4b4b-910e-e00babb6ed81-16q.png",
@@ -95,7 +97,6 @@ async function seedDatabase() {
     ];
 
     // Criar 10 barbearias com nomes e endereços fictícios
-    const barbershops = [];
     for (let i = 0; i < 10; i++) {
       const name = creativeNames[i];
       const address = addresses[i];
@@ -124,15 +125,15 @@ async function seedDatabase() {
           },
         });
       }
-
-      barbershops.push(barbershop);
     }
-
-    // Fechar a conexão com o banco de dados
-    await prisma.$disconnect();
-  } catch (error) {
-    console.error("Erro ao criar as barbearias:", error);
-  }
 }
 
-seedDatabase();
+seedDatabase()
+  .catch((error) => {
+    console.error("Erro ao criar as barbearias:", error);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    // Fechar a conexão com o banco de dados
+    await prisma.$disconnect();
+  });
