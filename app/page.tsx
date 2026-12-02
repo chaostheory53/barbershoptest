@@ -45,15 +45,10 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="px-6 mt-5">
-        <h2 className="text-sm mb-3 uppercase text-gray-400 font-bold">Agendamentos</h2>
-        
-      </div>
-
-
-      <div className="px-5 mt-5">
-
-        <BookingItem></BookingItem>
+      {/* Same title style and spacing as BarbershopSection, so every section lines up */}
+      <div className="mt-6 px-5">
+        <h2 className="mb-3 text-sm font-bold text-muted-foreground uppercase">Agendamentos</h2>
+        <BookingItem />
       </div>
 
       {/* Outside the px-5 wrapper: the rows scroll edge to edge and carry their own padding. */}
