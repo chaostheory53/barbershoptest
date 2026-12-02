@@ -1,6 +1,9 @@
+import Header from "./_components/header";
+
 export default function Home() {
   return (
-    
-   <div className="bg-brand h-10 w-10" />
+    <div>
+      <Header />
+    </div>
   );
 }
