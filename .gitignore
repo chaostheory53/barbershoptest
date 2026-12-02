@@ -50,3 +50,8 @@ app/generated
 /.agents/
 /.windsurf/
 skills-lock.json
+
+# Playwright MCP snapshots/screenshots (design reference, not source)
+/.playwright-mcp/
+
+/docs
