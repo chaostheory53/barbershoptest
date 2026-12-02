@@ -5,6 +5,7 @@ import Header from "./_components/header";
 import Search from "./_components/search";
 import BarbershopSection, { BarbershopSectionSkeleton } from "./_components/barbershop-section";
 import { prisma } from "./_lib/prisma";
+import BookingItem from "./_components/booking-item";
 
 // Only the fields the card renders: smaller query, and no Date/Decimal objects to serialize.
 const barbershopFields = { id: true, name: true, address: true, imageUrl: true } as const;
@@ -42,6 +43,17 @@ export default function Home() {
         <div className="mt-6">
           <Search />
         </div>
+      </div>
+
+      <div className="px-6 mt-5">
+        <h2 className="text-sm mb-3 uppercase text-gray-400 font-bold">Agendamentos</h2>
+        
+      </div>
+
+
+      <div className="px-5 mt-5">
+
+        <BookingItem></BookingItem>
       </div>
 
       {/* Outside the px-5 wrapper: the rows scroll edge to edge and carry their own padding. */}

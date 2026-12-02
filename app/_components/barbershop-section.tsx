@@ -9,7 +9,7 @@ interface BarbershopSectionProps {
 export default function BarbershopSection({ title, barbershops }: BarbershopSectionProps) {
   return (
     <section className="mt-6">
-      <h2 className="mb-3 px-5 text-xs font-bold text-muted-foreground uppercase">{title}</h2>
+      <h2 className="mb-3 px-5 text-sm font-bold text-muted-foreground uppercase">{title}</h2>
       {/* Only this row scrolls sideways; the page itself must not. The scrollbar is
           hidden because touch users swipe and the cut-off card already hints "more". */}
       <div className="flex gap-4 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
