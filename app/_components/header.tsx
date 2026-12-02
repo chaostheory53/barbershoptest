@@ -22,7 +22,7 @@ export default function Header() {
             />
           </Link>
           {/* Icon-only button: aria-label gives screen readers a name. Visual only for now. */}
-          <Button variant="outline" size="icon" className="size-10" aria-label="Abrir menu">
+          <Button variant="outline" size="icon" className="size-10 rounded-sm" aria-label="Abrir menu">
             <MenuIcon />
           </Button>
         </CardContent>
