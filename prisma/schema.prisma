@@ -12,13 +12,60 @@ datasource db {
   provider = "postgresql"
 }
 
+// User, Account, Session and VerificationToken follow the shape the Auth.js Prisma adapter expects.
 model User {
-  id   String @id @default(uuid())
-  name String
+  id            String    @id @default(uuid())
+  // Optional: the adapter creates the user from whatever Google returns
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  accounts      Account[]
+  sessions      Session[]
 
   bookings  Booking[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
+}
+
+// One row per login method linked to a user (here: their Google account).
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  // Deleting a user removes their linked accounts too
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // The same Google account can't be linked twice
+  @@unique([provider, providerAccountId])
+}
+
+// Database sessions: the browser cookie holds sessionToken, this row says who it belongs to.
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Only used by email (magic link) login; the adapter expects the table to exist.
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
 }
 
 model Barbershop {
