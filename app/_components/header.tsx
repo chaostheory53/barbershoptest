@@ -3,6 +3,8 @@ import Link from "next/link";
 import { MenuIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import SideMenu from "./side-menu";
 
 export default function Header() {
   return (
@@ -21,10 +23,20 @@ export default function Header() {
               className="h-auto w-[120px]"
             />
           </Link>
-          {/* Icon-only button: aria-label gives screen readers a name. Visual only for now. */}
-          <Button variant="outline" size="icon" className="size-10 rounded-sm" aria-label="Abrir menu">
-            <MenuIcon />
-          </Button>
+          <Sheet>
+            {/* render: the trigger *is* our Button (no nested <button> inside <button>).
+                aria-label gives the icon-only button a name for screen readers. */}
+            <SheetTrigger
+              render={<Button variant="outline" size="icon" className="size-10 rounded-sm" />}
+              aria-label="Abrir menu"
+            >
+              <MenuIcon />
+            </SheetTrigger>
+            {/* gap-0 p-0: SideMenu's sections carry their own spacing, like the reference */}
+            <SheetContent className="gap-0 p-0">
+              <SideMenu />
+            </SheetContent>
+          </Sheet>
         </CardContent>
       </Card>
     </header>
