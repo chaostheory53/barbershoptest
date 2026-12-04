@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import Footer from "./_components/footer";
+import { AuthProvider } from "./_providers/auth";
 
 // Exposed as --font-sans, which @theme maps to the `font-sans` utility
 const inter = Inter({
@@ -26,9 +27,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* flex-1: main takes the leftover height, so on short pages the footer sits at the bottom */}
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <AuthProvider>
+          {/* flex-1: main takes the leftover height, so on short pages the footer sits at the bottom */}
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );
