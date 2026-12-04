@@ -23,6 +23,7 @@ const BarbershopDetailsPage = async ({ params }: PageProps<"/barbershops/[id]">)
   // which can't be serialized to the browser. TypeScript wouldn't warn (extra fields are allowed).
   const { services, ...barbershopInfo } = barbershop;
 
+  
   return (
     <div>
       <BarbershopInfo barbershop={barbershopInfo} />
