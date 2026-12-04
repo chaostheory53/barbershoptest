@@ -4,7 +4,7 @@ import TodayDate from "./_components/today-date";
 import Header from "./_components/header";
 import Search from "./_components/search";
 import BarbershopSection, { BarbershopSectionSkeleton } from "./_components/barbershop-section";
-import { prisma } from "./_lib/prisma";
+import { db } from "./_lib/prisma";
 import BookingItem from "./_components/booking-item";
 
 // Only the fields the card renders: smaller query, and no Date/Decimal objects to serialize.
@@ -15,8 +15,8 @@ async function Barbershops() {
   await connection();
   // Promise.all runs both queries at once instead of one after the other.
   const [recommended, popular] = await Promise.all([
-    prisma.barbershop.findMany({ select: barbershopFields }),
-    prisma.barbershop.findMany({ select: barbershopFields, orderBy: { name: "desc" } }),
+    db.barbershop.findMany({ select: barbershopFields }),
+    db.barbershop.findMany({ select: barbershopFields, orderBy: { name: "desc" } }),
   ]);
 
   return (

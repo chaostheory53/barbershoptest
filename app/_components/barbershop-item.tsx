@@ -1,9 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import { StarIcon } from "lucide-react";
 import type { Barbershop } from "@/app/generated/prisma/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useRouter } from "next/navigation";
 
 interface BarbershopItemProps {
   // Pick = only the fields the card renders, so callers can `select` just these.
@@ -11,6 +14,10 @@ interface BarbershopItemProps {
 }
 
 export default function BarbershopItem({ barbershop }: BarbershopItemProps) {
+  const router = useRouter();
+  const handleBookingClick  = () => {
+  router.push(`/barbershops/${barbershop.id}`);
+  }
   return (
     // Fixed width: inside a horizontal scroll row, cards must not shrink to fit the screen.
     <Card className="w-[167px] shrink-0 rounded-2xl py-0">
@@ -39,7 +46,7 @@ export default function BarbershopItem({ barbershop }: BarbershopItemProps) {
         <div className="px-2 pb-3">
           <h3 className="mt-2 truncate font-bold">{barbershop.name}</h3>
           <p className="truncate text-sm text-muted-foreground">{barbershop.address}</p>
-          <Button variant="secondary" className="mt-3 h-10 w-full">
+          <Button variant="secondary" className="mt-3 h-10 w-full" onClick={handleBookingClick}>
             Reservar
           </Button>
         </div>
